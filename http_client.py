@@ -18,6 +18,10 @@ class HttpClient:
         self.timeout = timeout
         self.solve_challenges = solve_challenges
 
+    def close(self):
+        if self.session:
+            self.session.close()
+
     # ── JS cookie-challenge handling (what a real browser/attacker does) ──────
     def _is_challenge(self, resp):
         """A tiny page whose only job is to set a cookie via JS and reload —
